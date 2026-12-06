@@ -38,19 +38,24 @@ class PricingAdapter:
             raise Error('PRICING_UNAVAILABLE',502) from exc
         except (OSError, ValueError) as exc:
             raise Error('PRICING_UNAVAILABLE',502) from exc
-        try:
-            value = json.loads(raw)
-            if not isinstance(value,dict) or not isinstance(value['order_id'],str) or value['order_id'] != order_id:
-                raise ValueError('Wrong order')
-            amount = value['current_amount']
-            if not isinstance(amount,str) or not re.fullmatch(r'[0-9]{1,12}(?:\.[0-9]{1,2})?',amount):
-                raise ValueError('Invalid decimal string')
-            amount = Decimal(amount)
-            if not valid_money(amount) or type(value['has_discount']) is not bool:
-                raise ValueError('Invalid values')
-            return Pricing(order_id,amount,value['has_discount'])
-        except (ValueError, KeyError, TypeError, UnicodeError) as exc:
-            raise Error('PRICING_BAD_RESPONSE',502) from exc
+        return parse_pricing_response(raw, order_id)
+
+
+def parse_pricing_response(raw: bytes, order_id: str) -> Pricing:
+    """Validate the consumer contract independently of HTTP transport."""
+    try:
+        value = json.loads(raw)
+        if not isinstance(value,dict) or not isinstance(value['order_id'],str) or value['order_id'] != order_id:
+            raise ValueError('Wrong order')
+        amount = value['current_amount']
+        if not isinstance(amount,str) or not re.fullmatch(r'[0-9]{1,12}(?:\.[0-9]{1,2})?',amount):
+            raise ValueError('Invalid decimal string')
+        amount = Decimal(amount)
+        if not valid_money(amount) or type(value['has_discount']) is not bool:
+            raise ValueError('Invalid values')
+        return Pricing(order_id,amount,value['has_discount'])
+    except (ValueError, KeyError, TypeError, UnicodeError) as exc:
+        raise Error('PRICING_BAD_RESPONSE',502) from exc
 
 
 def api_handler(service: Service) -> type[BaseHTTPRequestHandler]:

@@ -26,7 +26,7 @@ class FakePricing:
 class MemoryStore(Store):
     """Real SQLite semantics with an in-memory database for API tests."""
     def __init__(self):
-        super().__init__(' :memory:'.strip())
+        super().__init__(':memory:')
 
 def fixture(**changes):
     store = MemoryStore()
