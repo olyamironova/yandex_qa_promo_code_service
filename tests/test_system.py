@@ -104,3 +104,20 @@ class SystemTests(unittest.TestCase):
         self.stub.body['current_amount'] = '1000.00'; self.stub.delay = 0.3
         self.assertEqual(self.post(),(504,{'error':'PRICING_TIMEOUT'}))
         self.assertEqual(self.store.stats('SAVE10'),(0,0))
+
+    def test_S9_cli_process_smoke(self):
+        import subprocess
+        import sys
+        process = subprocess.Popen([sys.executable,'-m','promo','--db',self.tmp.name+'/cli.sqlite',
+            '--pricing-url',self.service.pricing.base_url,'--port','0','--seed-demo'],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        def stop():
+            process.terminate()
+            try: process.communicate(timeout=3)
+            except subprocess.TimeoutExpired: process.kill(); process.communicate()
+        self.addCleanup(stop)
+        self.url = json.loads(process.stdout.readline())['listening']
+        self.assertEqual(self.post(),(200,dict(original_amount='1000.00',discount='100.00',final_amount='900.00')))
+        saved = Store(self.tmp.name+'/cli.sqlite')
+        try: self.assertEqual(saved.stats('SAVE10'),(1,1))
+        finally: saved.close()
