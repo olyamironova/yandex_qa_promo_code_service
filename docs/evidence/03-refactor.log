@@ -1,0 +1,22 @@
+test_U1_percent_uses_current_amount (tests.test_unit.UnitTests.test_U1_percent_uses_current_amount) ... ok
+test_U2_fixed_and_zero_floor (tests.test_unit.UnitTests.test_U2_fixed_and_zero_floor) ... ok
+test_U3_period_boundaries (tests.test_unit.UnitTests.test_U3_period_boundaries) ... ok
+test_U4_minimum_boundaries (tests.test_unit.UnitTests.test_U4_minimum_boundaries) ... ok
+test_U5_compatibility_truth_table (tests.test_unit.UnitTests.test_U5_compatibility_truth_table) ... ok
+test_U6_decimal_rounding (tests.test_unit.UnitTests.test_U6_decimal_rounding) ... ok
+test_U7_invalid_configuration (tests.test_unit.UnitTests.test_U7_invalid_configuration) ... ok
+test_U8_zero_amount_and_percent_extremes (tests.test_unit.UnitTests.test_U8_zero_amount_and_percent_extremes) ... ok
+test_A1_success_result_and_effects (tests.test_api.ApiTests.test_A1_success_result_and_effects) ... ok
+test_A2_incompatible_has_no_effect (tests.test_api.ApiTests.test_A2_incompatible_has_no_effect) ... ok
+test_A3_last_global_use_then_rejection (tests.test_api.ApiTests.test_A3_last_global_use_then_rejection) ... ok
+test_A4_once_per_user (tests.test_api.ApiTests.test_A4_once_per_user) ... ok
+test_A5_unlimited_and_repeat_allowed (tests.test_api.ApiTests.test_A5_unlimited_and_repeat_allowed) ... ok
+test_A6_failures_do_not_consume (tests.test_api.ApiTests.test_A6_failures_do_not_consume) ... ok
+test_A7_unknown_and_invalid_identifiers (tests.test_api.ApiTests.test_A7_unknown_and_invalid_identifiers) ... ok
+test_A8_zero_limit (tests.test_api.ApiTests.test_A8_zero_limit) ... ok
+test_A9_storage_failure_rolls_back (tests.test_api.ApiTests.test_A9_storage_failure_rolls_back) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.011s
+
+OK

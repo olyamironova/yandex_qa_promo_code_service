@@ -1,0 +1,496 @@
+test_U1_percent_uses_current_amount (tests.test_unit.UnitTests.test_U1_percent_uses_current_amount) ... ERROR
+test_U2_fixed_and_zero_floor (tests.test_unit.UnitTests.test_U2_fixed_and_zero_floor) ... 
+  test_U2_fixed_and_zero_floor (tests.test_unit.UnitTests.test_U2_fixed_and_zero_floor) (value='100') ... ERROR
+  test_U2_fixed_and_zero_floor (tests.test_unit.UnitTests.test_U2_fixed_and_zero_floor) (value='1000') ... ERROR
+  test_U2_fixed_and_zero_floor (tests.test_unit.UnitTests.test_U2_fixed_and_zero_floor) (value='1500') ... ERROR
+test_U3_period_boundaries (tests.test_unit.UnitTests.test_U3_period_boundaries) ... ERROR
+test_U4_minimum_boundaries (tests.test_unit.UnitTests.test_U4_minimum_boundaries) ... 
+  test_U4_minimum_boundaries (tests.test_unit.UnitTests.test_U4_minimum_boundaries) (amount='999.99') ... ERROR
+  test_U4_minimum_boundaries (tests.test_unit.UnitTests.test_U4_minimum_boundaries) (amount='1000.00') ... ERROR
+  test_U4_minimum_boundaries (tests.test_unit.UnitTests.test_U4_minimum_boundaries) (amount='1000.01') ... ERROR
+test_U5_compatibility_truth_table (tests.test_unit.UnitTests.test_U5_compatibility_truth_table) ... 
+  test_U5_compatibility_truth_table (tests.test_unit.UnitTests.test_U5_compatibility_truth_table) (incompatible=False, has_discount=False) ... ERROR
+  test_U5_compatibility_truth_table (tests.test_unit.UnitTests.test_U5_compatibility_truth_table) (incompatible=False, has_discount=True) ... ERROR
+  test_U5_compatibility_truth_table (tests.test_unit.UnitTests.test_U5_compatibility_truth_table) (incompatible=True, has_discount=False) ... ERROR
+  test_U5_compatibility_truth_table (tests.test_unit.UnitTests.test_U5_compatibility_truth_table) (incompatible=True, has_discount=True) ... ERROR
+test_U6_decimal_rounding (tests.test_unit.UnitTests.test_U6_decimal_rounding) ... ERROR
+test_U7_invalid_configuration (tests.test_unit.UnitTests.test_U7_invalid_configuration) ... 
+  test_U7_invalid_configuration (tests.test_unit.UnitTests.test_U7_invalid_configuration) (changes={'kind': 'OTHER'}) ... ERROR
+  test_U7_invalid_configuration (tests.test_unit.UnitTests.test_U7_invalid_configuration) (changes={'value': Decimal('-1')}) ... ERROR
+  test_U7_invalid_configuration (tests.test_unit.UnitTests.test_U7_invalid_configuration) (changes={'value': Decimal('NaN')}) ... ERROR
+  test_U7_invalid_configuration (tests.test_unit.UnitTests.test_U7_invalid_configuration) (changes={'value': Decimal('101')}) ... ERROR
+  test_U7_invalid_configuration (tests.test_unit.UnitTests.test_U7_invalid_configuration) (changes={'usage_limit': -1}) ... ERROR
+  test_U7_invalid_configuration (tests.test_unit.UnitTests.test_U7_invalid_configuration) (changes={'ends_at': datetime.datetime(2026, 12, 6, 12, 0, tzinfo=datetime.timezone.utc)}) ... ERROR
+  test_U7_invalid_configuration (tests.test_unit.UnitTests.test_U7_invalid_configuration) (changes={'minimum': Decimal('-1')}) ... ERROR
+  test_U7_invalid_configuration (tests.test_unit.UnitTests.test_U7_invalid_configuration) (changes={'starts_at': datetime.datetime(2026, 12, 6, 12, 0)}) ... ERROR
+  test_U7_invalid_configuration (tests.test_unit.UnitTests.test_U7_invalid_configuration) (changes={'once_per_user': 'false'}) ... ERROR
+  test_U7_invalid_configuration (tests.test_unit.UnitTests.test_U7_invalid_configuration) (changes={'usage_limit': True}) ... ERROR
+  test_U7_invalid_configuration (tests.test_unit.UnitTests.test_U7_invalid_configuration) (changes={'kind': 'FIXED', 'value': Decimal('1.001')}) ... ERROR
+test_U8_zero_amount_and_percent_extremes (tests.test_unit.UnitTests.test_U8_zero_amount_and_percent_extremes) ... 
+  test_U8_zero_amount_and_percent_extremes (tests.test_unit.UnitTests.test_U8_zero_amount_and_percent_extremes) (kind='PERCENT', value='0') ... ERROR
+  test_U8_zero_amount_and_percent_extremes (tests.test_unit.UnitTests.test_U8_zero_amount_and_percent_extremes) (kind='PERCENT', value='100') ... ERROR
+  test_U8_zero_amount_and_percent_extremes (tests.test_unit.UnitTests.test_U8_zero_amount_and_percent_extremes) (kind='FIXED', value='100') ... ERROR
+test_A1_success_result_and_effects (tests.test_api.ApiTests.test_A1_success_result_and_effects) ... ERROR
+test_A2_incompatible_has_no_effect (tests.test_api.ApiTests.test_A2_incompatible_has_no_effect) ... ERROR
+test_A3_last_global_use_then_rejection (tests.test_api.ApiTests.test_A3_last_global_use_then_rejection) ... ERROR
+test_A4_once_per_user (tests.test_api.ApiTests.test_A4_once_per_user) ... ERROR
+test_A5_unlimited_and_repeat_allowed (tests.test_api.ApiTests.test_A5_unlimited_and_repeat_allowed) ... ERROR
+test_A6_failures_do_not_consume (tests.test_api.ApiTests.test_A6_failures_do_not_consume) ... ERROR
+test_A7_unknown_and_invalid_identifiers (tests.test_api.ApiTests.test_A7_unknown_and_invalid_identifiers) ... ERROR
+test_A8_zero_limit (tests.test_api.ApiTests.test_A8_zero_limit) ... ERROR
+test_A9_storage_failure_rolls_back (tests.test_api.ApiTests.test_A9_storage_failure_rolls_back) ... ERROR
+
+======================================================================
+ERROR: test_U1_percent_uses_current_amount (tests.test_unit.UnitTests.test_U1_percent_uses_current_amount)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_unit.py", line 9, in test_U1_percent_uses_current_amount
+    self.assertEqual(calculate('PERCENT', D('10'), D('900')), (D('90.00'), D('810.00')))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/promo/core.py", line 7, in calculate
+    def calculate(*args): raise NotImplementedError
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+NotImplementedError
+
+======================================================================
+ERROR: test_U2_fixed_and_zero_floor (tests.test_unit.UnitTests.test_U2_fixed_and_zero_floor) (value='100')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_unit.py", line 16, in test_U2_fixed_and_zero_floor
+    self.assertEqual(calculate('FIXED', D(value), D('1000')), tuple(map(D, expected)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/promo/core.py", line 7, in calculate
+    def calculate(*args): raise NotImplementedError
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+NotImplementedError
+
+======================================================================
+ERROR: test_U2_fixed_and_zero_floor (tests.test_unit.UnitTests.test_U2_fixed_and_zero_floor) (value='1000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_unit.py", line 16, in test_U2_fixed_and_zero_floor
+    self.assertEqual(calculate('FIXED', D(value), D('1000')), tuple(map(D, expected)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/promo/core.py", line 7, in calculate
+    def calculate(*args): raise NotImplementedError
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+NotImplementedError
+
+======================================================================
+ERROR: test_U2_fixed_and_zero_floor (tests.test_unit.UnitTests.test_U2_fixed_and_zero_floor) (value='1500')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_unit.py", line 16, in test_U2_fixed_and_zero_floor
+    self.assertEqual(calculate('FIXED', D(value), D('1000')), tuple(map(D, expected)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/promo/core.py", line 7, in calculate
+    def calculate(*args): raise NotImplementedError
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+NotImplementedError
+
+======================================================================
+ERROR: test_U3_period_boundaries (tests.test_unit.UnitTests.test_U3_period_boundaries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_unit.py", line 19, in test_U3_period_boundaries
+    p = promo()
+        ^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 12, in promo
+    return Promo(**values)
+           ^^^^^^^^^^^^^^^
+TypeError: Promo() takes no arguments
+
+======================================================================
+ERROR: test_U4_minimum_boundaries (tests.test_unit.UnitTests.test_U4_minimum_boundaries) (amount='999.99')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_unit.py", line 34, in test_U4_minimum_boundaries
+    with self.assertRaises(Error) as e: validate(promo(), D(amount), False, NOW)
+                                                 ^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 12, in promo
+    return Promo(**values)
+           ^^^^^^^^^^^^^^^
+TypeError: Promo() takes no arguments
+
+======================================================================
+ERROR: test_U4_minimum_boundaries (tests.test_unit.UnitTests.test_U4_minimum_boundaries) (amount='1000.00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_unit.py", line 32, in test_U4_minimum_boundaries
+    if ok: validate(promo(), D(amount), False, NOW)
+                    ^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 12, in promo
+    return Promo(**values)
+           ^^^^^^^^^^^^^^^
+TypeError: Promo() takes no arguments
+
+======================================================================
+ERROR: test_U4_minimum_boundaries (tests.test_unit.UnitTests.test_U4_minimum_boundaries) (amount='1000.01')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_unit.py", line 32, in test_U4_minimum_boundaries
+    if ok: validate(promo(), D(amount), False, NOW)
+                    ^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 12, in promo
+    return Promo(**values)
+           ^^^^^^^^^^^^^^^
+TypeError: Promo() takes no arguments
+
+======================================================================
+ERROR: test_U5_compatibility_truth_table (tests.test_unit.UnitTests.test_U5_compatibility_truth_table) (incompatible=False, has_discount=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_unit.py", line 45, in test_U5_compatibility_truth_table
+    else: validate(promo(incompatible=incompatible), D('1000'), has_discount, NOW)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 12, in promo
+    return Promo(**values)
+           ^^^^^^^^^^^^^^^
+TypeError: Promo() takes no arguments
+
+======================================================================
+ERROR: test_U5_compatibility_truth_table (tests.test_unit.UnitTests.test_U5_compatibility_truth_table) (incompatible=False, has_discount=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_unit.py", line 45, in test_U5_compatibility_truth_table
+    else: validate(promo(incompatible=incompatible), D('1000'), has_discount, NOW)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 12, in promo
+    return Promo(**values)
+           ^^^^^^^^^^^^^^^
+TypeError: Promo() takes no arguments
+
+======================================================================
+ERROR: test_U5_compatibility_truth_table (tests.test_unit.UnitTests.test_U5_compatibility_truth_table) (incompatible=True, has_discount=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_unit.py", line 45, in test_U5_compatibility_truth_table
+    else: validate(promo(incompatible=incompatible), D('1000'), has_discount, NOW)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 12, in promo
+    return Promo(**values)
+           ^^^^^^^^^^^^^^^
+TypeError: Promo() takes no arguments
+
+======================================================================
+ERROR: test_U5_compatibility_truth_table (tests.test_unit.UnitTests.test_U5_compatibility_truth_table) (incompatible=True, has_discount=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_unit.py", line 43, in test_U5_compatibility_truth_table
+    validate(promo(incompatible=incompatible), D('1000'), has_discount, NOW)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 12, in promo
+    return Promo(**values)
+           ^^^^^^^^^^^^^^^
+TypeError: Promo() takes no arguments
+
+======================================================================
+ERROR: test_U6_decimal_rounding (tests.test_unit.UnitTests.test_U6_decimal_rounding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_unit.py", line 48, in test_U6_decimal_rounding
+    self.assertEqual(calculate('PERCENT', D('10'), D('10.05')), (D('1.01'), D('9.04')))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/promo/core.py", line 7, in calculate
+    def calculate(*args): raise NotImplementedError
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+NotImplementedError
+
+======================================================================
+ERROR: test_U7_invalid_configuration (tests.test_unit.UnitTests.test_U7_invalid_configuration) (changes={'kind': 'OTHER'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_unit.py", line 57, in test_U7_invalid_configuration
+    with self.assertRaises(ValueError): promo(**changes)
+                                        ^^^^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 12, in promo
+    return Promo(**values)
+           ^^^^^^^^^^^^^^^
+TypeError: Promo() takes no arguments
+
+======================================================================
+ERROR: test_U7_invalid_configuration (tests.test_unit.UnitTests.test_U7_invalid_configuration) (changes={'value': Decimal('-1')})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_unit.py", line 57, in test_U7_invalid_configuration
+    with self.assertRaises(ValueError): promo(**changes)
+                                        ^^^^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 12, in promo
+    return Promo(**values)
+           ^^^^^^^^^^^^^^^
+TypeError: Promo() takes no arguments
+
+======================================================================
+ERROR: test_U7_invalid_configuration (tests.test_unit.UnitTests.test_U7_invalid_configuration) (changes={'value': Decimal('NaN')})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_unit.py", line 57, in test_U7_invalid_configuration
+    with self.assertRaises(ValueError): promo(**changes)
+                                        ^^^^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 12, in promo
+    return Promo(**values)
+           ^^^^^^^^^^^^^^^
+TypeError: Promo() takes no arguments
+
+======================================================================
+ERROR: test_U7_invalid_configuration (tests.test_unit.UnitTests.test_U7_invalid_configuration) (changes={'value': Decimal('101')})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_unit.py", line 57, in test_U7_invalid_configuration
+    with self.assertRaises(ValueError): promo(**changes)
+                                        ^^^^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 12, in promo
+    return Promo(**values)
+           ^^^^^^^^^^^^^^^
+TypeError: Promo() takes no arguments
+
+======================================================================
+ERROR: test_U7_invalid_configuration (tests.test_unit.UnitTests.test_U7_invalid_configuration) (changes={'usage_limit': -1})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_unit.py", line 57, in test_U7_invalid_configuration
+    with self.assertRaises(ValueError): promo(**changes)
+                                        ^^^^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 12, in promo
+    return Promo(**values)
+           ^^^^^^^^^^^^^^^
+TypeError: Promo() takes no arguments
+
+======================================================================
+ERROR: test_U7_invalid_configuration (tests.test_unit.UnitTests.test_U7_invalid_configuration) (changes={'ends_at': datetime.datetime(2026, 12, 6, 12, 0, tzinfo=datetime.timezone.utc)})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_unit.py", line 57, in test_U7_invalid_configuration
+    with self.assertRaises(ValueError): promo(**changes)
+                                        ^^^^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 12, in promo
+    return Promo(**values)
+           ^^^^^^^^^^^^^^^
+TypeError: Promo() takes no arguments
+
+======================================================================
+ERROR: test_U7_invalid_configuration (tests.test_unit.UnitTests.test_U7_invalid_configuration) (changes={'minimum': Decimal('-1')})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_unit.py", line 57, in test_U7_invalid_configuration
+    with self.assertRaises(ValueError): promo(**changes)
+                                        ^^^^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 12, in promo
+    return Promo(**values)
+           ^^^^^^^^^^^^^^^
+TypeError: Promo() takes no arguments
+
+======================================================================
+ERROR: test_U7_invalid_configuration (tests.test_unit.UnitTests.test_U7_invalid_configuration) (changes={'starts_at': datetime.datetime(2026, 12, 6, 12, 0)})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_unit.py", line 57, in test_U7_invalid_configuration
+    with self.assertRaises(ValueError): promo(**changes)
+                                        ^^^^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 12, in promo
+    return Promo(**values)
+           ^^^^^^^^^^^^^^^
+TypeError: Promo() takes no arguments
+
+======================================================================
+ERROR: test_U7_invalid_configuration (tests.test_unit.UnitTests.test_U7_invalid_configuration) (changes={'once_per_user': 'false'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_unit.py", line 57, in test_U7_invalid_configuration
+    with self.assertRaises(ValueError): promo(**changes)
+                                        ^^^^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 12, in promo
+    return Promo(**values)
+           ^^^^^^^^^^^^^^^
+TypeError: Promo() takes no arguments
+
+======================================================================
+ERROR: test_U7_invalid_configuration (tests.test_unit.UnitTests.test_U7_invalid_configuration) (changes={'usage_limit': True})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_unit.py", line 57, in test_U7_invalid_configuration
+    with self.assertRaises(ValueError): promo(**changes)
+                                        ^^^^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 12, in promo
+    return Promo(**values)
+           ^^^^^^^^^^^^^^^
+TypeError: Promo() takes no arguments
+
+======================================================================
+ERROR: test_U7_invalid_configuration (tests.test_unit.UnitTests.test_U7_invalid_configuration) (changes={'kind': 'FIXED', 'value': Decimal('1.001')})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_unit.py", line 57, in test_U7_invalid_configuration
+    with self.assertRaises(ValueError): promo(**changes)
+                                        ^^^^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 12, in promo
+    return Promo(**values)
+           ^^^^^^^^^^^^^^^
+TypeError: Promo() takes no arguments
+
+======================================================================
+ERROR: test_U8_zero_amount_and_percent_extremes (tests.test_unit.UnitTests.test_U8_zero_amount_and_percent_extremes) (kind='PERCENT', value='0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_unit.py", line 63, in test_U8_zero_amount_and_percent_extremes
+    self.assertEqual(calculate(kind,D(value),D(amount)), tuple(map(D,expected)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/promo/core.py", line 7, in calculate
+    def calculate(*args): raise NotImplementedError
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+NotImplementedError
+
+======================================================================
+ERROR: test_U8_zero_amount_and_percent_extremes (tests.test_unit.UnitTests.test_U8_zero_amount_and_percent_extremes) (kind='PERCENT', value='100')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_unit.py", line 63, in test_U8_zero_amount_and_percent_extremes
+    self.assertEqual(calculate(kind,D(value),D(amount)), tuple(map(D,expected)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/promo/core.py", line 7, in calculate
+    def calculate(*args): raise NotImplementedError
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+NotImplementedError
+
+======================================================================
+ERROR: test_U8_zero_amount_and_percent_extremes (tests.test_unit.UnitTests.test_U8_zero_amount_and_percent_extremes) (kind='FIXED', value='100')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_unit.py", line 63, in test_U8_zero_amount_and_percent_extremes
+    self.assertEqual(calculate(kind,D(value),D(amount)), tuple(map(D,expected)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/promo/core.py", line 7, in calculate
+    def calculate(*args): raise NotImplementedError
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+NotImplementedError
+
+======================================================================
+ERROR: test_A1_success_result_and_effects (tests.test_api.ApiTests.test_A1_success_result_and_effects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_api.py", line 7, in setUp
+    def setUp(self): self.store, self.pricing, self.service = fixture()
+                                                              ^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 32, in fixture
+    store = MemoryStore()
+            ^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 29, in __init__
+    super().__init__(' :memory:'.strip())
+TypeError: object.__init__() takes exactly one argument (the instance to initialize)
+
+======================================================================
+ERROR: test_A2_incompatible_has_no_effect (tests.test_api.ApiTests.test_A2_incompatible_has_no_effect)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_api.py", line 7, in setUp
+    def setUp(self): self.store, self.pricing, self.service = fixture()
+                                                              ^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 32, in fixture
+    store = MemoryStore()
+            ^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 29, in __init__
+    super().__init__(' :memory:'.strip())
+TypeError: object.__init__() takes exactly one argument (the instance to initialize)
+
+======================================================================
+ERROR: test_A3_last_global_use_then_rejection (tests.test_api.ApiTests.test_A3_last_global_use_then_rejection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_api.py", line 7, in setUp
+    def setUp(self): self.store, self.pricing, self.service = fixture()
+                                                              ^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 32, in fixture
+    store = MemoryStore()
+            ^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 29, in __init__
+    super().__init__(' :memory:'.strip())
+TypeError: object.__init__() takes exactly one argument (the instance to initialize)
+
+======================================================================
+ERROR: test_A4_once_per_user (tests.test_api.ApiTests.test_A4_once_per_user)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_api.py", line 7, in setUp
+    def setUp(self): self.store, self.pricing, self.service = fixture()
+                                                              ^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 32, in fixture
+    store = MemoryStore()
+            ^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 29, in __init__
+    super().__init__(' :memory:'.strip())
+TypeError: object.__init__() takes exactly one argument (the instance to initialize)
+
+======================================================================
+ERROR: test_A5_unlimited_and_repeat_allowed (tests.test_api.ApiTests.test_A5_unlimited_and_repeat_allowed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_api.py", line 7, in setUp
+    def setUp(self): self.store, self.pricing, self.service = fixture()
+                                                              ^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 32, in fixture
+    store = MemoryStore()
+            ^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 29, in __init__
+    super().__init__(' :memory:'.strip())
+TypeError: object.__init__() takes exactly one argument (the instance to initialize)
+
+======================================================================
+ERROR: test_A6_failures_do_not_consume (tests.test_api.ApiTests.test_A6_failures_do_not_consume)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_api.py", line 7, in setUp
+    def setUp(self): self.store, self.pricing, self.service = fixture()
+                                                              ^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 32, in fixture
+    store = MemoryStore()
+            ^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 29, in __init__
+    super().__init__(' :memory:'.strip())
+TypeError: object.__init__() takes exactly one argument (the instance to initialize)
+
+======================================================================
+ERROR: test_A7_unknown_and_invalid_identifiers (tests.test_api.ApiTests.test_A7_unknown_and_invalid_identifiers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_api.py", line 7, in setUp
+    def setUp(self): self.store, self.pricing, self.service = fixture()
+                                                              ^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 32, in fixture
+    store = MemoryStore()
+            ^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 29, in __init__
+    super().__init__(' :memory:'.strip())
+TypeError: object.__init__() takes exactly one argument (the instance to initialize)
+
+======================================================================
+ERROR: test_A8_zero_limit (tests.test_api.ApiTests.test_A8_zero_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_api.py", line 7, in setUp
+    def setUp(self): self.store, self.pricing, self.service = fixture()
+                                                              ^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 32, in fixture
+    store = MemoryStore()
+            ^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 29, in __init__
+    super().__init__(' :memory:'.strip())
+TypeError: object.__init__() takes exactly one argument (the instance to initialize)
+
+======================================================================
+ERROR: test_A9_storage_failure_rolls_back (tests.test_api.ApiTests.test_A9_storage_failure_rolls_back)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/outputs/promo-service/tests/test_api.py", line 7, in setUp
+    def setUp(self): self.store, self.pricing, self.service = fixture()
+                                                              ^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 32, in fixture
+    store = MemoryStore()
+            ^^^^^^^^^^^^^
+  File "<workspace>/outputs/promo-service/tests/helpers.py", line 29, in __init__
+    super().__init__(' :memory:'.strip())
+TypeError: object.__init__() takes exactly one argument (the instance to initialize)
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.007s
+
+FAILED (errors=36)

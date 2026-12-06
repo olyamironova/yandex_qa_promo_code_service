@@ -108,8 +108,16 @@ class SystemTests(unittest.TestCase):
     def test_S9_cli_process_smoke(self):
         import subprocess
         import sys
+        demo = subprocess.Popen([sys.executable,'-m','promo.demo_pricing','--port','0'],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        def stop_demo():
+            demo.terminate()
+            try: demo.communicate(timeout=3)
+            except subprocess.TimeoutExpired: demo.kill(); demo.communicate()
+        self.addCleanup(stop_demo)
+        demo_url = json.loads(demo.stdout.readline())['listening']
         process = subprocess.Popen([sys.executable,'-m','promo','--db',self.tmp.name+'/cli.sqlite',
-            '--pricing-url',self.service.pricing.base_url,'--port','0','--seed-demo'],
+            '--pricing-url',demo_url,'--port','0','--seed-demo'],
             stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         def stop():
             process.terminate()
