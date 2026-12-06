@@ -33,16 +33,24 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Compile Python modules
-        run: python -m compileall -q promo tests
+        run: python -m compileall -q promo scripts tests
 
       - name: Unit tests
-        run: python -m unittest tests.test_unit -v
+        if: ${{ !cancelled() }}
+        run: python -m scripts.run_tests --suite tests.test_unit --title "Unit tests"
 
       - name: API tests
-        run: python -m unittest tests.test_api -v
+        if: ${{ !cancelled() }}
+        run: python -m scripts.run_tests --suite tests.test_api --title "API tests"
 
       - name: Contract tests
-        run: python -m unittest tests.test_contract -v
+        if: ${{ !cancelled() }}
+        run: python -m scripts.run_tests --suite tests.test_contract --title "Contract tests"
 
       - name: System tests
-        run: python -m unittest tests.test_system -v
+        if: ${{ !cancelled() }}
+        run: python -m scripts.run_tests --suite tests.test_system --title "System tests"
+
+      - name: Report generator tests
+        if: ${{ !cancelled() }}
+        run: python -m scripts.run_tests --suite tests.test_ci_report --title "Report generator tests"

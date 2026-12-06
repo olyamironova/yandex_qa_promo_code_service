@@ -113,3 +113,13 @@ class ReportTests(unittest.TestCase):
                 code = main(['--suite', 'fixture'])
             self.assertEqual(code, 2)
             self.assertIn('Тесты не найдены', path.read_text())
+
+
+    def test_all_parameter_cases_skipped(self):
+        class Fixture(unittest.TestCase):
+            def test_cases(self):
+                for value in [0, 1]:
+                    with self.subTest(value=value): self.skipTest('not applicable')
+        result = run_fixture(Fixture)
+        self.assertTrue(result.wasSuccessful())
+        self.assertEqual(next(iter(result.rows.values())).status, 'SKIPPED')
