@@ -1,5 +1,6 @@
 """HTTP boundary for the public API and the external Pricing Service."""
 from decimal import Decimal
+from http.client import HTTPException
 from http.server import BaseHTTPRequestHandler
 import json
 import re
@@ -23,14 +24,23 @@ class PricingAdapter:
             with urlopen(request, timeout=self.timeout) as response:
                 if response.status != 200 or response.headers.get_content_type() != 'application/json':
                     raise Error('PRICING_BAD_RESPONSE',502)
+                length_header = response.headers.get('Content-Length')
+                try:
+                    expected_length = None if length_header is None else int(length_header)
+                except ValueError as exc:
+                    raise Error('PRICING_BAD_RESPONSE', 502) from exc
+                if expected_length is not None and not 0 <= expected_length <= MAX_BODY:
+                    raise Error('PRICING_BAD_RESPONSE', 502)
                 raw = response.read(MAX_BODY+1)
-                if len(raw) > MAX_BODY:
+                if len(raw) > MAX_BODY or (expected_length is not None and len(raw) != expected_length):
                     raise Error('PRICING_BAD_RESPONSE',502)
         except HTTPError as exc:
             exc.close()
             if exc.code == 404:
                 raise Error('ORDER_NOT_FOUND',404) from exc
             raise Error('PRICING_UNAVAILABLE',502) from exc
+        except HTTPException as exc:
+            raise Error('PRICING_BAD_RESPONSE', 502) from exc
         except (TimeoutError, socket.timeout) as exc:
             raise Error('PRICING_TIMEOUT',504) from exc
         except URLError as exc:
