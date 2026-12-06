@@ -157,7 +157,7 @@ class Service:
                 result = dict(original_amount=f'{pricing.amount:.2f}', discount=f'{discount:.2f}', final_amount=f'{final:.2f}')
                 db.execute('UPDATE promos SET used=used+1 WHERE code=?', (code,))
                 db.execute('INSERT INTO uses(code,user_id,order_id,original,discount,final) VALUES (?,?,?,?,?,?)',
-                           (code,user_id,order_id,*result.values()))
+                           (code, user_id, order_id, result['original_amount'], result['discount'], result['final_amount']))
                 db.execute('COMMIT')
                 return result
             except Exception:
