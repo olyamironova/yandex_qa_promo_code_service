@@ -2,41 +2,161 @@
 
 Практическая работа № 6, вариант 2
 
-Сервис применения промокодов. Выполнены 13 правил варианта, четыре набора тестов и история TDD. Реального Pricing Service и интернет-магазина в проекте нет.
+Сервис применения промокодов реализует 13 правил варианта; в проекте сохранены четыре набора тестов и история TDD. Реального Pricing Service и интернет-магазина в проекте нет.
 
-Проект перенесён в ветку `feat/pr6-promo-code-service`. Исходные TDD-коммиты и ветки двух подготовленных PR сохранены непосредственно в Git-истории этого SHA-1-репозитория. Существующая лицензия сохранена.
+Полная версия с CI и отчётами находится в ветке `fix/pricing-incomplete-responses` (PR № 2). Исходные TDD-коммиты сохранены в Git-истории. Ниже приведена инструкция проверки с нуля; существующая лицензия репозитория сохранена.
 
-## Установка и запуск
+## Запуск с нуля
 
-Нужен Python 3.10+ со стандартным модулем SQLite. Проверено на Python 3.12. Зависимости из PyPI не нужны. Выполнять команды из каталога проекта.
+### 1. Подготовить Python и Git
 
-```bash
-python3 -m unittest discover -v
-python3 -m compileall -q promo scripts tests
-```
+Нужны [Git](https://git-scm.com/downloads/) и **Python 3.12** с модулями `venv` и `sqlite3`. Установщики Python доступны на [python.org](https://www.python.org/downloads/). Проект также проверяется в CI на Python 3.10; команды ниже рассчитаны на 3.12.
 
-Отдельные проверки:
+Все используемые Python-модули входят в стандартную библиотеку. Дополнительные пакеты из PyPI устанавливать не требуется. SQLite хранит данные в локальном файле; таблицы создаются при запуске приложения.
 
-```bash
-python3 -m unittest tests.test_unit -v
-python3 -m unittest tests.test_api -v
-python3 -m unittest tests.test_contract -v
-python3 -m unittest tests.test_system -v
-```
-
-Функциональность сервиса проверяют **38 тестовых методов** (unit 8, API 9, contract 10, system 11), включая дополнительные subTest. Ещё **10 тестов** проверяют генератор CI-отчёта; полный запуск discovery содержит **48 методов**. Фактический журнал: [docs/evidence/09-pr2-green.log](docs/evidence/09-pr2-green.log). Contract/system используют только временные HTTP-серверы на `127.0.0.1`; нужны свободные локальные порты. Тесты не обращаются в интернет. Для тестов используются фиксированное время и отдельные базы; random не используется.
-
-Ручной запуск: в первом терминале запустить демонстрационную заглушку, во втором — API:
+Проверить инструменты на macOS/Linux:
 
 ```bash
-python3 -m promo.demo_pricing --port 8001
+git --version
+python3.12 --version
 ```
+
+На Windows, в PowerShell:
+
+```powershell
+git --version
+py -3.12 --version
+```
+
+Если на macOS/Linux команда `python3 --version` уже показывает 3.12.x, далее вместо `python3.12` можно использовать `python3`. На Windows команды `py -3.12` предполагают установленный Python Launcher; если его нет, но `python --version` показывает 3.12.x, используйте `python` для создания окружения.
+
+### 2. Скачать полную версию проекта
+
+**Пока PR открыты, клонировать нужно именно `fix/pricing-incomplete-responses`: в ней есть сервис, все 48 тестов, CI и генератор отчёта.** Обычный clone без выбора ветки откроет `main`, куда реализация ещё не слита.
+
+Одинаковые команды для macOS, Linux и PowerShell; выполнять в каталоге, где нужно сохранить проект:
 
 ```bash
-python3 -m promo --db demo.sqlite --pricing-url http://127.0.0.1:8001 --port 8080 --seed-demo
+git clone --branch fix/pricing-incomplete-responses --single-branch https://github.com/olyamironova/yandex_qa_promo_code_service.git
+cd yandex_qa_promo_code_service
+git branch --show-current
 ```
 
-`--seed-demo` добавляет SAVE10 (10%, минимум 1000, без ограничений) только при его отсутствии. Срок: от вчера до 30 дней после первоначального создания. Заглушка знает только заказ `o1`, стоимость `1000.00`, без скидки. Остановить процессы: Ctrl+C. Повторный запуск сохраняет БД; истёкший промокод автоматически не продлевается.
+Последняя команда должна вывести `fix/pricing-incomplete-responses`. В корне должны находиться `promo`, `tests`, `scripts` и `README.md`. Все дальнейшие команды выполняются **из этого корня**. После слияния обоих PR полная версия будет доступна и в `main`.
+
+### 3. Создать изолированное окружение
+
+macOS/Linux:
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -c "import sys, sqlite3; assert sys.prefix != sys.base_prefix; print(sys.version); print('SQLite:', sqlite3.sqlite_version)"
+```
+
+Windows PowerShell:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -c "import sys, sqlite3; assert sys.prefix != sys.base_prefix; print(sys.version); print('SQLite:', sqlite3.sqlite_version)"
+```
+
+Эти команды создают `.venv` и проверяют, что используется отдельное окружение и доступна SQLite. Ниже интерпретатор вызывается прямо из `.venv`, поэтому активировать окружение в каждом терминале не обязательно. Устройство `venv` описано в [официальной документации Python](https://docs.python.org/3.12/library/venv.html).
+
+### 4. Запустить все тесты
+
+**Для тестов вручную запускать сервисы или создавать БД не нужно.** System/contract-тесты сами поднимают локальные HTTP-серверы на свободных портах, создают временные базы и завершают свои процессы после проверки. Реальный Pricing Service не используется.
+
+macOS/Linux:
+
+```bash
+.venv/bin/python -m unittest discover -v
+.venv/bin/python -m compileall -q promo scripts tests
+```
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -v
+.\.venv\Scripts\python.exe -m compileall -q promo scripts tests
+```
+
+Ожидаемый итог первой команды (время зависит от компьютера):
+
+```text
+Ran 48 tests in ...s
+
+OK
+```
+
+Вторая команда при успехе ничего не выводит. `Ran 0 tests` не является нужным результатом: проверьте выбранную ветку и текущий каталог.
+
+Всего **48 методов**: 38 проверяют сервис (unit 8, API 9, contract 10, system 11), ещё 10 — генератор отчёта. Случаи `subTest` выполняются внутри методов и не увеличивают число 48. Для HTTP-тестов среда должна разрешать соединения с `127.0.0.1`. Интернет для выполнения самих тестов не требуется.
+
+Для запуска отдельных наборов на macOS/Linux:
+
+```bash
+.venv/bin/python -m unittest tests.test_unit -v
+.venv/bin/python -m unittest tests.test_api -v
+.venv/bin/python -m unittest tests.test_contract -v
+.venv/bin/python -m unittest tests.test_system -v
+.venv/bin/python -m unittest tests.test_ci_report -v
+```
+
+На Windows замените `.venv/bin/python` на `.\.venv\Scripts\python.exe`; остальная часть каждой команды совпадает.
+
+### 5. Получить удобный локальный отчёт
+
+macOS/Linux:
+
+```bash
+.venv/bin/python -m scripts.run_tests --suite tests.test_unit tests.test_api tests.test_contract tests.test_system tests.test_ci_report --title "Все тесты" --summary-file reports/tests.md
+```
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.run_tests --suite tests.test_unit tests.test_api tests.test_contract tests.test_system tests.test_ci_report --title "Все тесты" --summary-file reports/tests.md
+```
+
+Откройте `reports/tests.md` в Markdown-просмотрщике редактора: там таблица статусов всех методов, время выполнения и раскрываемые результаты `subTest`. При ошибке отчёт всё равно создаётся, а команда возвращает ненулевой код. Локальный файл не публикуется в GitHub автоматически; в CI аналогичные таблицы появляются в Summary запуска.
+
+### 6. Поднять сервис для ручной демонстрации
+
+Этот шаг нужен для проверки API вручную. Откройте **два терминала**, в каждом перейдите в корень клонированного проекта. Оба процесса работают, пока терминалы открыты.
+
+Терминал 1 — демонстрационный Pricing на порту 8001.
+
+macOS/Linux:
+
+```bash
+.venv/bin/python -m promo.demo_pricing --port 8001
+```
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe -m promo.demo_pricing --port 8001
+```
+
+Терминал 2 — API на порту 8080, файл SQLite и начальный промокод.
+
+macOS/Linux:
+
+```bash
+.venv/bin/python -m promo --db demo.sqlite --pricing-url http://127.0.0.1:8001 --port 8080 --seed-demo
+```
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe -m promo --db demo.sqlite --pricing-url http://127.0.0.1:8001 --port 8080 --seed-demo
+```
+
+В каждом терминале должна появиться строка `{"listening":"http://127.0.0.1:..."}` с соответствующим портом. Приложение само создаёт `demo.sqlite` и таблицы. Флаг `--seed-demo` добавляет `SAVE10` (10%, минимум 1000, без ограничений) только при его отсутствии; срок действия — от вчера до 30 дней после первоначального создания. Заглушка знает заказ `o1`: текущая стоимость `1000.00`, других скидок нет.
+
+### 7. Проверить API и завершить демонстрацию
+
+В третьем терминале выполните запрос. Для macOS/Linux нужен `curl`:
 
 ```bash
 curl -i http://127.0.0.1:8080/promo/apply \
@@ -44,11 +164,36 @@ curl -i http://127.0.0.1:8080/promo/apply \
   -d '{"code":"SAVE10","user_id":"u1","order_id":"o1"}'
 ```
 
-Ответ 200:
+Windows PowerShell использует встроенный `Invoke-RestMethod`:
+
+```powershell
+$payload = @{ code = "SAVE10"; user_id = "u1"; order_id = "o1" } | ConvertTo-Json
+Invoke-RestMethod -Uri "http://127.0.0.1:8080/promo/apply" -Method Post -ContentType "application/json" -Body $payload | ConvertTo-Json
+```
+
+Ожидается HTTP 200 с тремя суммами:
 
 ```json
 {"original_amount":"1000.00","discount":"100.00","final_amount":"900.00"}
 ```
+
+Для остановки нажмите **Ctrl+C** в терминалах 1 и 2. Файл `demo.sqlite` сохраняет состояние между запусками; тесты используют свои отдельные временные базы. Если для демонстрации нужна новая чистая БД, передайте новое имя, например `--db demo-fresh.sqlite`. Существующие данные удалять не требуется. Истёкший промокод в старой БД автоматически не продлевается.
+
+### Если запуск не удался
+
+| Симптом | Что проверить |
+|---|---|
+| `python3.12` или `py` не найден | Установлен ли Python 3.12 и доступен ли его интерпретатор; варианты команд указаны в шаге 1. |
+| При создании `.venv` ошибка `venv`/`ensurepip` | Нужна установка Python с модулем `venv`. На Ubuntu/Debian он может поставляться отдельным системным пакетом для установленной версии Python. |
+| `No module named sqlite3` или `_sqlite3` | Используйте сборку Python с поддержкой SQLite; проверка в шаге 3 должна пройти до запуска тестов. |
+| `No module named promo`, `tests` или `scripts` | Команды выполняются не из корня проекта либо выбрана ветка без полной реализации. |
+| `PermissionError` при открытии локального порта | Запускайте в среде, которая разрешает локальные TCP-соединения; ограниченная песочница может их запрещать. |
+| `Address already in use` | Для ручной демонстрации выберите другие порты, например Pricing 8002 и API 8081; одновременно обновите `--pricing-url` и адрес клиентского запроса. |
+| `PRICING_UNAVAILABLE` | Запущен ли терминал 1, совпадает ли его порт с `--pricing-url`. |
+| `ORDER_NOT_FOUND` | Демонстрационная заглушка поддерживает заказ `o1`. |
+| `OUTSIDE_PERIOD` со старой `demo.sqlite` | Срок начального промокода мог закончиться; для чистой демонстрации задайте новое имя БД. |
+
+Проверка инструкции: чистое клонирование этой ветки, новая `.venv` на Python 3.12, все 48 тестов, Markdown-отчёт и ручной API с ответом HTTP 200 проверены на macOS. GitHub Actions отдельно проверяет Ubuntu с Python 3.10 и 3.12. Команды PowerShell приведены для Windows, но на Windows в рамках этой работы не выполнялись.
 
 ## Автоматические проверки GitHub Actions
 
