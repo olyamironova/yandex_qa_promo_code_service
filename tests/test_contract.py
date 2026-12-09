@@ -56,3 +56,34 @@ class ContractTests(unittest.TestCase):
     def test_C7_timeout(self):
         self.stub.delay = 0.3
         self.assert_bad('PRICING_TIMEOUT',504)
+
+
+    def test_C8_content_length_must_match_body(self):
+        import json
+        self.stub.raw = json.dumps(self.stub.body).encode()
+        self.stub.content_length = len(self.stub.raw)
+        self.assertEqual(self.adapter.get('o1', 'u1').amount, Decimal('1000.00'))
+        self.stub.content_length += 1
+        self.assert_bad()
+
+    def test_C9_incomplete_chunked_response(self):
+        self.stub.chunked = True
+        self.stub.raw = b'20\r\nshort'
+        self.assert_bad()
+
+    def test_C10_oversized_response(self):
+        from promo.http import MAX_BODY
+        self.stub.body['extra'] = 'x' * MAX_BODY
+        self.assert_bad()
+
+    def test_C11_redirect_is_followed_and_contract_still_enforced(self):
+        with running_server(PricingStub().handler()) as target_url:
+            self.stub.status = 302
+            self.stub.location = target_url + '/orders/o1/pricing?user_id=u1'
+            value = self.adapter.get('o1', 'u1')
+            self.assertEqual((value.order_id, value.amount, value.has_discount),
+                             ('o1', Decimal('1000'), False))
+        bad = PricingStub(); bad.content_type = 'text/html'
+        with running_server(bad.handler()) as bad_url:
+            self.stub.location = bad_url + '/orders/o1/pricing'
+            self.assert_bad()

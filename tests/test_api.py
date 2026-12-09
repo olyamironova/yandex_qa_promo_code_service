@@ -72,3 +72,18 @@ class ApiTests(unittest.TestCase):
         import sqlite3
         with self.assertRaises(sqlite3.IntegrityError): self.apply()
         self.assertEqual(self.counts(), (0,0))
+
+    def test_A10_identifier_length_boundary(self):
+        for field in ['code', 'user_id', 'order_id']:
+            with self.subTest(field=field):
+                args = dict(code='SAVE10', user_id='u1', order_id='o1')
+                args[field] = args[field] * 201
+                with self.assertRaises(Error) as e: self.service.apply(**args)
+                self.assertEqual(e.exception.code, 'INVALID_REQUEST')
+        self.assertEqual(self.pricing.calls, [])
+        self.assertEqual(self.counts(), (0,0))
+        # ровно 200 символов проходит проверку формы
+        with self.assertRaises(Error) as e: self.apply(code='X' * 200)
+        self.assertEqual(e.exception.code, 'PROMO_NOT_FOUND')
+        self.assertEqual(self.apply(user='u' * 200)['final_amount'], '900.00')
+        self.assertEqual(self.counts(), (1,1))
