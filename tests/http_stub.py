@@ -22,6 +22,7 @@ class PricingStub:
         self.calls = []
         self.content_length = None
         self.chunked = False
+        self.location = None
 
     def handler(self):
         state = self
@@ -35,6 +36,8 @@ class PricingStub:
                     self.send_header('Content-Length', str(state.content_length))
                 if state.chunked:
                     self.send_header('Transfer-Encoding', 'chunked')
+                if state.location is not None:
+                    self.send_header('Location', state.location)
                 self.end_headers()
                 try:
                     self.wfile.write(state.raw if state.raw is not None else json.dumps(state.body).encode())

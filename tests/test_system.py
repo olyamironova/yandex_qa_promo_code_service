@@ -147,3 +147,31 @@ class SystemTests(unittest.TestCase):
         self.stub.raw = b'20\r\nshort'
         self.assertEqual(self.post(), (502, {'error': 'PRICING_BAD_RESPONSE'}))
         self.assertEqual(self.store.stats('SAVE10'), (0, 0))
+
+    def test_S12_unknown_api_path(self):
+        self.store.add(promo())
+        request = Request(self.url+'/promo/unknown', json.dumps(dict(code='SAVE10',user_id='u1',order_id='o1')).encode(),
+                          {'Content-Type':'application/json'})
+        try: response = urlopen(request,timeout=5)
+        except HTTPError as e: response = e
+        with response: self.assertEqual(response.status,404)
+        self.assertEqual(self.store.stats('SAVE10'),(0,0))
+        self.assertEqual(self.stub.calls,[])
+
+    def test_S13_parallel_once_per_user_across_connections(self):
+        self.store.add(promo(once_per_user=True))
+        other = Store(self.path)
+        self.addCleanup(other.close)
+        second_service = Service(other,self.service.pricing,lambda:NOW)
+        with running_server(api_handler(second_service)) as second_url:
+            first_url = self.url
+            def send(url):
+                req = Request(url+'/promo/apply',json.dumps(dict(code='SAVE10',user_id='u1',order_id='o1')).encode(),{'Content-Type':'application/json'})
+                try: response = urlopen(req,timeout=5)
+                except HTTPError as e: response = e
+                with response: return response.status,json.load(response)
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                results = list(pool.map(send,[first_url,second_url]))
+        self.assertEqual(sorted(status for status,_ in results),[200,409])
+        self.assertIn((409,{'error':'ALREADY_USED'}),results)
+        self.assertEqual(self.store.stats('SAVE10'),(1,1))

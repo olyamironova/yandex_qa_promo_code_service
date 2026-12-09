@@ -75,3 +75,15 @@ class ContractTests(unittest.TestCase):
         from promo.http import MAX_BODY
         self.stub.body['extra'] = 'x' * MAX_BODY
         self.assert_bad()
+
+    def test_C11_redirect_is_followed_and_contract_still_enforced(self):
+        with running_server(PricingStub().handler()) as target_url:
+            self.stub.status = 302
+            self.stub.location = target_url + '/orders/o1/pricing?user_id=u1'
+            value = self.adapter.get('o1', 'u1')
+            self.assertEqual((value.order_id, value.amount, value.has_discount),
+                             ('o1', Decimal('1000'), False))
+        bad = PricingStub(); bad.content_type = 'text/html'
+        with running_server(bad.handler()) as bad_url:
+            self.stub.location = bad_url + '/orders/o1/pricing'
+            self.assert_bad()
