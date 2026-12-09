@@ -1,0 +1,56 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Compile Python modules
+        run: python -m compileall -q promo scripts tests
+
+      - name: Unit tests
+        if: ${{ !cancelled() }}
+        run: python -m scripts.run_tests --suite tests.test_unit --title "Unit tests"
+
+      - name: API tests
+        if: ${{ !cancelled() }}
+        run: python -m scripts.run_tests --suite tests.test_api --title "API tests"
+
+      - name: Contract tests
+        if: ${{ !cancelled() }}
+        run: python -m scripts.run_tests --suite tests.test_contract --title "Contract tests"
+
+      - name: System tests
+        if: ${{ !cancelled() }}
+        run: python -m scripts.run_tests --suite tests.test_system --title "System tests"
+
+      - name: Report generator tests
+        if: ${{ !cancelled() }}
+        run: python -m scripts.run_tests --suite tests.test_ci_report --title "Report generator tests"

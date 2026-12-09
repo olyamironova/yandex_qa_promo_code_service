@@ -1,0 +1,200 @@
+test_C1_request_identifiers_and_encoding (tests.test_contract.ContractTests.test_C1_request_identifiers_and_encoding) ... ERROR
+test_C2_success_and_extra_fields (tests.test_contract.ContractTests.test_C2_success_and_extra_fields) ... ERROR
+test_C3_required_fields (tests.test_contract.ContractTests.test_C3_required_fields) ... ERROR
+test_C4_invalid_types_values_and_identity (tests.test_contract.ContractTests.test_C4_invalid_types_values_and_identity) ... ERROR
+test_C5_invalid_json_and_content_type (tests.test_contract.ContractTests.test_C5_invalid_json_and_content_type) ... ERROR
+test_C6_provider_errors (tests.test_contract.ContractTests.test_C6_provider_errors) ... ERROR
+test_C7_timeout (tests.test_contract.ContractTests.test_C7_timeout) ... ERROR
+test_S1_success_and_persistence (tests.test_system.SystemTests.test_S1_success_and_persistence) ... ERROR
+test_S2_repeat_and_new_user (tests.test_system.SystemTests.test_S2_repeat_and_new_user) ... ERROR
+test_S3_parallel_last_use_across_connections (tests.test_system.SystemTests.test_S3_parallel_last_use_across_connections) ... ERROR
+test_S4_provider_failure_then_recovery (tests.test_system.SystemTests.test_S4_provider_failure_then_recovery) ... ERROR
+test_S5_business_failures_no_mutation (tests.test_system.SystemTests.test_S5_business_failures_no_mutation) ... ERROR
+test_S6_fixed_discount_above_total (tests.test_system.SystemTests.test_S6_fixed_discount_above_total) ... ERROR
+test_S7_invalid_public_request (tests.test_system.SystemTests.test_S7_invalid_public_request) ... ERROR
+test_S8_timeout_and_bad_contract_no_mutation (tests.test_system.SystemTests.test_S8_timeout_and_bad_contract_no_mutation) ... ERROR
+
+======================================================================
+ERROR: test_C1_request_identifiers_and_encoding (tests.test_contract.ContractTests.test_C1_request_identifiers_and_encoding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/work/red2-recheck/tests/test_contract.py", line 13, in setUp
+    self.adapter = PricingAdapter(self.url, timeout=0.1)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/work/red2-recheck/promo/http.py", line 3, in __init__
+    def __init__(self,*args,**kwargs): raise NotImplementedError
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+NotImplementedError
+
+======================================================================
+ERROR: test_C2_success_and_extra_fields (tests.test_contract.ContractTests.test_C2_success_and_extra_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/work/red2-recheck/tests/test_contract.py", line 13, in setUp
+    self.adapter = PricingAdapter(self.url, timeout=0.1)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/work/red2-recheck/promo/http.py", line 3, in __init__
+    def __init__(self,*args,**kwargs): raise NotImplementedError
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+NotImplementedError
+
+======================================================================
+ERROR: test_C3_required_fields (tests.test_contract.ContractTests.test_C3_required_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/work/red2-recheck/tests/test_contract.py", line 13, in setUp
+    self.adapter = PricingAdapter(self.url, timeout=0.1)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/work/red2-recheck/promo/http.py", line 3, in __init__
+    def __init__(self,*args,**kwargs): raise NotImplementedError
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+NotImplementedError
+
+======================================================================
+ERROR: test_C4_invalid_types_values_and_identity (tests.test_contract.ContractTests.test_C4_invalid_types_values_and_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/work/red2-recheck/tests/test_contract.py", line 13, in setUp
+    self.adapter = PricingAdapter(self.url, timeout=0.1)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/work/red2-recheck/promo/http.py", line 3, in __init__
+    def __init__(self,*args,**kwargs): raise NotImplementedError
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+NotImplementedError
+
+======================================================================
+ERROR: test_C5_invalid_json_and_content_type (tests.test_contract.ContractTests.test_C5_invalid_json_and_content_type)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/work/red2-recheck/tests/test_contract.py", line 13, in setUp
+    self.adapter = PricingAdapter(self.url, timeout=0.1)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/work/red2-recheck/promo/http.py", line 3, in __init__
+    def __init__(self,*args,**kwargs): raise NotImplementedError
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+NotImplementedError
+
+======================================================================
+ERROR: test_C6_provider_errors (tests.test_contract.ContractTests.test_C6_provider_errors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/work/red2-recheck/tests/test_contract.py", line 13, in setUp
+    self.adapter = PricingAdapter(self.url, timeout=0.1)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/work/red2-recheck/promo/http.py", line 3, in __init__
+    def __init__(self,*args,**kwargs): raise NotImplementedError
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+NotImplementedError
+
+======================================================================
+ERROR: test_C7_timeout (tests.test_contract.ContractTests.test_C7_timeout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/work/red2-recheck/tests/test_contract.py", line 13, in setUp
+    self.adapter = PricingAdapter(self.url, timeout=0.1)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/work/red2-recheck/promo/http.py", line 3, in __init__
+    def __init__(self,*args,**kwargs): raise NotImplementedError
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+NotImplementedError
+
+======================================================================
+ERROR: test_S1_success_and_persistence (tests.test_system.SystemTests.test_S1_success_and_persistence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/work/red2-recheck/tests/test_system.py", line 22, in setUp
+    self.service = Service(self.store,PricingAdapter(url,timeout=0.1),lambda:NOW)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/work/red2-recheck/promo/http.py", line 3, in __init__
+    def __init__(self,*args,**kwargs): raise NotImplementedError
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+NotImplementedError
+
+======================================================================
+ERROR: test_S2_repeat_and_new_user (tests.test_system.SystemTests.test_S2_repeat_and_new_user)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/work/red2-recheck/tests/test_system.py", line 22, in setUp
+    self.service = Service(self.store,PricingAdapter(url,timeout=0.1),lambda:NOW)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/work/red2-recheck/promo/http.py", line 3, in __init__
+    def __init__(self,*args,**kwargs): raise NotImplementedError
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+NotImplementedError
+
+======================================================================
+ERROR: test_S3_parallel_last_use_across_connections (tests.test_system.SystemTests.test_S3_parallel_last_use_across_connections)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/work/red2-recheck/tests/test_system.py", line 22, in setUp
+    self.service = Service(self.store,PricingAdapter(url,timeout=0.1),lambda:NOW)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/work/red2-recheck/promo/http.py", line 3, in __init__
+    def __init__(self,*args,**kwargs): raise NotImplementedError
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+NotImplementedError
+
+======================================================================
+ERROR: test_S4_provider_failure_then_recovery (tests.test_system.SystemTests.test_S4_provider_failure_then_recovery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/work/red2-recheck/tests/test_system.py", line 22, in setUp
+    self.service = Service(self.store,PricingAdapter(url,timeout=0.1),lambda:NOW)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/work/red2-recheck/promo/http.py", line 3, in __init__
+    def __init__(self,*args,**kwargs): raise NotImplementedError
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+NotImplementedError
+
+======================================================================
+ERROR: test_S5_business_failures_no_mutation (tests.test_system.SystemTests.test_S5_business_failures_no_mutation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/work/red2-recheck/tests/test_system.py", line 22, in setUp
+    self.service = Service(self.store,PricingAdapter(url,timeout=0.1),lambda:NOW)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/work/red2-recheck/promo/http.py", line 3, in __init__
+    def __init__(self,*args,**kwargs): raise NotImplementedError
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+NotImplementedError
+
+======================================================================
+ERROR: test_S6_fixed_discount_above_total (tests.test_system.SystemTests.test_S6_fixed_discount_above_total)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/work/red2-recheck/tests/test_system.py", line 22, in setUp
+    self.service = Service(self.store,PricingAdapter(url,timeout=0.1),lambda:NOW)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/work/red2-recheck/promo/http.py", line 3, in __init__
+    def __init__(self,*args,**kwargs): raise NotImplementedError
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+NotImplementedError
+
+======================================================================
+ERROR: test_S7_invalid_public_request (tests.test_system.SystemTests.test_S7_invalid_public_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/work/red2-recheck/tests/test_system.py", line 22, in setUp
+    self.service = Service(self.store,PricingAdapter(url,timeout=0.1),lambda:NOW)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/work/red2-recheck/promo/http.py", line 3, in __init__
+    def __init__(self,*args,**kwargs): raise NotImplementedError
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+NotImplementedError
+
+======================================================================
+ERROR: test_S8_timeout_and_bad_contract_no_mutation (tests.test_system.SystemTests.test_S8_timeout_and_bad_contract_no_mutation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/work/red2-recheck/tests/test_system.py", line 22, in setUp
+    self.service = Service(self.store,PricingAdapter(url,timeout=0.1),lambda:NOW)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/work/red2-recheck/promo/http.py", line 3, in __init__
+    def __init__(self,*args,**kwargs): raise NotImplementedError
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+NotImplementedError
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.226s
+
+FAILED (errors=15)
