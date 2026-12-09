@@ -2,5 +2,3 @@ __pycache__/
 *.pyc
 *.sqlite*
 FINAL_COMMIT.txt
-reports/
-.venv/
