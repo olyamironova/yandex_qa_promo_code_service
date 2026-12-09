@@ -129,3 +129,21 @@ class SystemTests(unittest.TestCase):
         saved = Store(self.tmp.name+'/cli.sqlite')
         try: self.assertEqual(saved.stats('SAVE10'),(1,1))
         finally: saved.close()
+
+
+    def test_S10_incomplete_response_then_recovery(self):
+        self.store.add(promo())
+        self.stub.raw = json.dumps(self.stub.body).encode()
+        self.stub.content_length = len(self.stub.raw) + 1
+        self.assertEqual(self.post(), (502, {'error': 'PRICING_BAD_RESPONSE'}))
+        self.assertEqual(self.store.stats('SAVE10'), (0, 0))
+        self.stub.content_length = len(self.stub.raw)
+        self.assertEqual(self.post()[0], 200)
+        self.assertEqual(self.store.stats('SAVE10'), (1, 1))
+
+    def test_S11_incomplete_chunked_response_no_mutation(self):
+        self.store.add(promo())
+        self.stub.chunked = True
+        self.stub.raw = b'20\r\nshort'
+        self.assertEqual(self.post(), (502, {'error': 'PRICING_BAD_RESPONSE'}))
+        self.assertEqual(self.store.stats('SAVE10'), (0, 0))

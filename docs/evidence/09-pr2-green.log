@@ -1,0 +1,43 @@
+test_A1_success_result_and_effects (tests.test_api.ApiTests.test_A1_success_result_and_effects) ... ok
+test_A2_incompatible_has_no_effect (tests.test_api.ApiTests.test_A2_incompatible_has_no_effect) ... ok
+test_A3_last_global_use_then_rejection (tests.test_api.ApiTests.test_A3_last_global_use_then_rejection) ... ok
+test_A4_once_per_user (tests.test_api.ApiTests.test_A4_once_per_user) ... ok
+test_A5_unlimited_and_repeat_allowed (tests.test_api.ApiTests.test_A5_unlimited_and_repeat_allowed) ... ok
+test_A6_failures_do_not_consume (tests.test_api.ApiTests.test_A6_failures_do_not_consume) ... ok
+test_A7_unknown_and_invalid_identifiers (tests.test_api.ApiTests.test_A7_unknown_and_invalid_identifiers) ... ok
+test_A8_zero_limit (tests.test_api.ApiTests.test_A8_zero_limit) ... ok
+test_A9_storage_failure_rolls_back (tests.test_api.ApiTests.test_A9_storage_failure_rolls_back) ... ok
+test_C10_oversized_response (tests.test_contract.ContractTests.test_C10_oversized_response) ... ok
+test_C1_request_identifiers_and_encoding (tests.test_contract.ContractTests.test_C1_request_identifiers_and_encoding) ... ok
+test_C2_success_and_extra_fields (tests.test_contract.ContractTests.test_C2_success_and_extra_fields) ... ok
+test_C3_required_fields (tests.test_contract.ContractTests.test_C3_required_fields) ... ok
+test_C4_invalid_types_values_and_identity (tests.test_contract.ContractTests.test_C4_invalid_types_values_and_identity) ... ok
+test_C5_invalid_json_and_content_type (tests.test_contract.ContractTests.test_C5_invalid_json_and_content_type) ... ok
+test_C6_provider_errors (tests.test_contract.ContractTests.test_C6_provider_errors) ... ok
+test_C7_timeout (tests.test_contract.ContractTests.test_C7_timeout) ... ok
+test_C8_content_length_must_match_body (tests.test_contract.ContractTests.test_C8_content_length_must_match_body) ... ok
+test_C9_incomplete_chunked_response (tests.test_contract.ContractTests.test_C9_incomplete_chunked_response) ... ok
+test_S10_incomplete_response_then_recovery (tests.test_system.SystemTests.test_S10_incomplete_response_then_recovery) ... ok
+test_S11_incomplete_chunked_response_no_mutation (tests.test_system.SystemTests.test_S11_incomplete_chunked_response_no_mutation) ... ok
+test_S1_success_and_persistence (tests.test_system.SystemTests.test_S1_success_and_persistence) ... ok
+test_S2_repeat_and_new_user (tests.test_system.SystemTests.test_S2_repeat_and_new_user) ... ok
+test_S3_parallel_last_use_across_connections (tests.test_system.SystemTests.test_S3_parallel_last_use_across_connections) ... ok
+test_S4_provider_failure_then_recovery (tests.test_system.SystemTests.test_S4_provider_failure_then_recovery) ... ok
+test_S5_business_failures_no_mutation (tests.test_system.SystemTests.test_S5_business_failures_no_mutation) ... ok
+test_S6_fixed_discount_above_total (tests.test_system.SystemTests.test_S6_fixed_discount_above_total) ... ok
+test_S7_invalid_public_request (tests.test_system.SystemTests.test_S7_invalid_public_request) ... ok
+test_S8_timeout_and_bad_contract_no_mutation (tests.test_system.SystemTests.test_S8_timeout_and_bad_contract_no_mutation) ... ok
+test_S9_cli_process_smoke (tests.test_system.SystemTests.test_S9_cli_process_smoke) ... ok
+test_U1_percent_uses_current_amount (tests.test_unit.UnitTests.test_U1_percent_uses_current_amount) ... ok
+test_U2_fixed_and_zero_floor (tests.test_unit.UnitTests.test_U2_fixed_and_zero_floor) ... ok
+test_U3_period_boundaries (tests.test_unit.UnitTests.test_U3_period_boundaries) ... ok
+test_U4_minimum_boundaries (tests.test_unit.UnitTests.test_U4_minimum_boundaries) ... ok
+test_U5_compatibility_truth_table (tests.test_unit.UnitTests.test_U5_compatibility_truth_table) ... ok
+test_U6_decimal_rounding (tests.test_unit.UnitTests.test_U6_decimal_rounding) ... ok
+test_U7_invalid_configuration (tests.test_unit.UnitTests.test_U7_invalid_configuration) ... ok
+test_U8_zero_amount_and_percent_extremes (tests.test_unit.UnitTests.test_U8_zero_amount_and_percent_extremes) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.846s
+
+OK

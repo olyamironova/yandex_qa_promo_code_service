@@ -20,6 +20,8 @@ class PricingStub:
         self.body = dict(order_id='o1', current_amount='1000.00', has_discount=False)
         self.status, self.delay, self.raw, self.content_type = 200, 0, None, 'application/json'
         self.calls = []
+        self.content_length = None
+        self.chunked = False
 
     def handler(self):
         state = self
@@ -29,6 +31,10 @@ class PricingStub:
                 time.sleep(state.delay)
                 self.send_response(state.status)
                 self.send_header('Content-Type',state.content_type)
+                if state.content_length is not None:
+                    self.send_header('Content-Length', str(state.content_length))
+                if state.chunked:
+                    self.send_header('Transfer-Encoding', 'chunked')
                 self.end_headers()
                 try:
                     self.wfile.write(state.raw if state.raw is not None else json.dumps(state.body).encode())

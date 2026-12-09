@@ -1,0 +1,142 @@
+test_C8_content_length_must_match_body (tests.test_contract.ContractTests.test_C8_content_length_must_match_body) ... FAIL
+test_C9_incomplete_chunked_response (tests.test_contract.ContractTests.test_C9_incomplete_chunked_response) ... ERROR
+test_C10_oversized_response (tests.test_contract.ContractTests.test_C10_oversized_response) ... ok
+test_S10_incomplete_response_then_recovery (tests.test_system.SystemTests.test_S10_incomplete_response_then_recovery) ... FAIL
+test_S11_incomplete_chunked_response_no_mutation (tests.test_system.SystemTests.test_S11_incomplete_chunked_response_no_mutation) ... ----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51656)
+Traceback (most recent call last):
+  File "/Users/olga.mironova/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/client.py", line 627, in _read_chunked
+    value.append(self._safe_read(chunk_left))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/olga.mironova/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/client.py", line 671, in _safe_read
+    raise IncompleteRead(data, amt - len(data))
+http.client.IncompleteRead: IncompleteRead(5 bytes read, 27 more expected)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/olga.mironova/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/Users/olga.mironova/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Users/olga.mironova/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/Users/olga.mironova/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/server.py", line 440, in handle
+    self.handle_one_request()
+  File "/Users/olga.mironova/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/server.py", line 428, in handle_one_request
+    method()
+  File "<project>/promo/http.py", line 88, in do_POST
+    result = service.apply(value['code'],value['user_id'],value['order_id'])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/promo/core.py", line 141, in apply
+    pricing = self.pricing.get(order_id, user_id)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/promo/http.py", line 26, in get
+    raw = response.read(MAX_BODY+1)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/olga.mironova/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/client.py", line 488, in read
+    return self._read_chunked(amt)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/olga.mironova/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/client.py", line 633, in _read_chunked
+    raise IncompleteRead(b''.join(value)) from exc
+http.client.IncompleteRead: IncompleteRead(0 bytes read)
+----------------------------------------
+ERROR
+
+======================================================================
+ERROR: test_C9_incomplete_chunked_response (tests.test_contract.ContractTests.test_C9_incomplete_chunked_response)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/olga.mironova/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/client.py", line 627, in _read_chunked
+    value.append(self._safe_read(chunk_left))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/olga.mironova/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/client.py", line 671, in _safe_read
+    raise IncompleteRead(data, amt - len(data))
+http.client.IncompleteRead: IncompleteRead(5 bytes read, 27 more expected)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<project>/tests/test_contract.py", line 72, in test_C9_incomplete_chunked_response
+    self.assert_bad()
+  File "<project>/tests/test_contract.py", line 16, in assert_bad
+    with self.assertRaises(Error) as e: self.adapter.get('o1','u1')
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/promo/http.py", line 26, in get
+    raw = response.read(MAX_BODY+1)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/olga.mironova/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/client.py", line 488, in read
+    return self._read_chunked(amt)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/olga.mironova/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/client.py", line 633, in _read_chunked
+    raise IncompleteRead(b''.join(value)) from exc
+http.client.IncompleteRead: IncompleteRead(0 bytes read)
+
+======================================================================
+ERROR: test_S11_incomplete_chunked_response_no_mutation (tests.test_system.SystemTests.test_S11_incomplete_chunked_response_no_mutation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_system.py", line 148, in test_S11_incomplete_chunked_response_no_mutation
+    self.assertEqual(self.post(), (502, {'error': 'PRICING_BAD_RESPONSE'}))
+                     ^^^^^^^^^^^
+  File "<project>/tests/test_system.py", line 29, in post
+    try: response = urlopen(request,timeout=5)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/olga.mironova/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/olga.mironova/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/olga.mironova/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/olga.mironova/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/Users/olga.mironova/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py", line 1386, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/olga.mironova/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py", line 1361, in do_open
+    r = h.getresponse()
+        ^^^^^^^^^^^^^^^
+  File "/Users/olga.mironova/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/client.py", line 1478, in getresponse
+    response.begin()
+  File "/Users/olga.mironova/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/Users/olga.mironova/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/client.py", line 312, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+======================================================================
+FAIL: test_C8_content_length_must_match_body (tests.test_contract.ContractTests.test_C8_content_length_must_match_body)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_contract.py", line 67, in test_C8_content_length_must_match_body
+    self.assert_bad()
+  File "<project>/tests/test_contract.py", line 16, in assert_bad
+    with self.assertRaises(Error) as e: self.adapter.get('o1','u1')
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Error not raised
+
+======================================================================
+FAIL: test_S10_incomplete_response_then_recovery (tests.test_system.SystemTests.test_S10_incomplete_response_then_recovery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_system.py", line 138, in test_S10_incomplete_response_then_recovery
+    self.assertEqual(self.post(), (502, {'error': 'PRICING_BAD_RESPONSE'}))
+AssertionError: Tuples differ: (200, {'original_amount': '1000.00', 'disc[38 chars]00'}) != (502, {'error': 'PRICING_BAD_RESPONSE'})
+
+First differing element 0:
+200
+502
+
++ (502, {'error': 'PRICING_BAD_RESPONSE'})
+- (200,
+-  {'discount': '100.00', 'final_amount': '900.00', 'original_amount': '1000.00'})
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.120s
+
+FAILED (failures=2, errors=2)

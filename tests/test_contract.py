@@ -56,3 +56,22 @@ class ContractTests(unittest.TestCase):
     def test_C7_timeout(self):
         self.stub.delay = 0.3
         self.assert_bad('PRICING_TIMEOUT',504)
+
+
+    def test_C8_content_length_must_match_body(self):
+        import json
+        self.stub.raw = json.dumps(self.stub.body).encode()
+        self.stub.content_length = len(self.stub.raw)
+        self.assertEqual(self.adapter.get('o1', 'u1').amount, Decimal('1000.00'))
+        self.stub.content_length += 1
+        self.assert_bad()
+
+    def test_C9_incomplete_chunked_response(self):
+        self.stub.chunked = True
+        self.stub.raw = b'20\r\nshort'
+        self.assert_bad()
+
+    def test_C10_oversized_response(self):
+        from promo.http import MAX_BODY
+        self.stub.body['extra'] = 'x' * MAX_BODY
+        self.assert_bad()
